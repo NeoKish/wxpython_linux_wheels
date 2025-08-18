@@ -95,5 +95,5 @@ jobs:
           tag: "wxPython-${{ env.WX_PYTHON_VERSION }}"
           release_name: "wxPython-${{ env.WX_PYTHON_VERSION }} wheels"
           overwrite: true
-          body: "wxPython-${{ env.WX_PYTHON_VERSION }} wheel packages for different python versions"
+          body: "wxPython-${{ env.WX_PYTHON_VERSION }} wheel packages for gtk3 and different python versions"
           file: wxpython-${{ env.WX_PYTHON_VERSION }}-cp${{ env.PY_VER_ABBR }}-cp${{ env.PY_VER_ABBR }}-linux_x86_64.whl
