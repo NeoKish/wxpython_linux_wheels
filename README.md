@@ -1,6 +1,6 @@
 # wxpython_linux_wheels
 
-This repo provides wheels for certain linux oses and for python versions that are not available in the wxpython [Extras](https://extras.wxpython.org/wxPython4/extras/linux/gtk3/) linux folder. 
+This repo provides wheels for certain linux oses and for python versions in the [release assets](https://github.com/NeoKish/wxpython_linux_wheels/releases) that are not available in the wxpython [Extras](https://extras.wxpython.org/wxPython4/extras/linux/gtk3/) linux folder. 
 
 The official build process is not straightforward. You can come across dependency issues which can be frustrating.
 
