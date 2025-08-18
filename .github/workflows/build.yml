@@ -51,8 +51,9 @@ jobs:
         shell: bash
         run: | 
 
-          echo "PY_MAJOR_VERSION=${{ matrix.py_vers.split('.')[0] }}" >> $GITHUB_ENV
-          echo "PY_MINOR_VERSION=${{ matrix.py_vers.split('.')[1] }}" >> $GITHUB_ENV
+          py="${{ matrix.py_vers }}"
+          echo "PY_MAJOR_VERSION=$(echo $py | cut -d. -f1)" >> $GITHUB_ENV
+          echo "PY_MINOR_VERSION=$(echo $py | cut -d. -f2)" >> $GITHUB_ENV
 
           wget https://www.python.org/ftp/python/${{ matrix.py_vers}}/Python-${{ matrix.py_vers}}.tgz
           tar -zxvf Python-${{ matrix.py_vers}}.tgz
