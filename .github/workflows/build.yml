@@ -50,13 +50,9 @@ jobs:
       - name: Build Python 
         shell: bash
         run: | 
-          if ${{ matrix.py_vers == '3.12.10'}} 
-          then
-            echo "PY_VER_ABBR=312" >> $GITHUB_ENV
-          elif ${{ matrix.py_vers == '3.13.2'}}
-          then
-            echo "PY_VER_ABBR=313" >> $GITHUB_ENV
-          fi  
+
+          echo "PY_MAJOR_VERSION=${{ matrix.py_vers.split('.')[0] }}" >> $GITHUB_ENV
+          echo "PY_MINOR_VERSION=${{ matrix.py_vers.split('.')[1] }}" >> $GITHUB_ENV
 
           wget https://www.python.org/ftp/python/${{ matrix.py_vers}}/Python-${{ matrix.py_vers}}.tgz
           tar -zxvf Python-${{ matrix.py_vers}}.tgz
@@ -65,17 +61,17 @@ jobs:
           ./configure --prefix=${{ github.workspace }}/python
           make && make install
           cd ..
-          echo "Python_ROOT_DIR=${{ github.workspace }}/python" >> $GITHUB_ENV                 
+          echo "Python_ROOT_DIR=${{ github.workspace }}/python" >> $GITHUB_ENV            
 
       - name: Upgrade pip
         run: |
-          ${{ env.Python_ROOT_DIR }}/bin/python3.12 -m pip install --upgrade pip
+          ${{ env.Python_ROOT_DIR }}/bin/python${{ env.PY_MAJOR_VERSION }}.${{ env.PY_MINOR_VERSION }} -m pip install --upgrade pip
 
       - name: Activate virtual environment and build wxPython wheel
         run: |
           export LD_LIBRARY_PATH=${{ env.Python_ROOT_DIR }}/lib:$LD_LIBRARY_PATH
           export PATH=${{ env.Python_ROOT_DIR }}/bin:$PATH
-          ${{ env.Python_ROOT_DIR }}/bin/python3.12 -m venv .venv
+          ${{ env.Python_ROOT_DIR }}/bin/python${{ env.PY_MAJOR_VERSION }}.${{ env.PY_MINOR_VERSION }} -m venv .venv
           source .venv/bin/activate
           pip install -U six setuptools wheel
           pip download wxPython
@@ -85,7 +81,7 @@ jobs:
       - name: Test wxPython wheel
         run: |
           source .venv/bin/activate
-          pip install wxpython-${{ env.WX_PYTHON_VERSION }}-cp${{ env.PY_VER_ABBR }}-cp${{ env.PY_VER_ABBR }}-linux_x86_64.whl
+          pip install wxpython-${{ env.WX_PYTHON_VERSION }}-cp${{ env.PY_MAJOR_VERSION }}${{ env.PY_MINOR_VERSION }}-cp${{ env.PY_MAJOR_VERSION }}${{ env.PY_MINOR_VERSION }}-linux_x86_64.whl
           python -c "import wx; a=wx.App(); wx.Frame(None,title='hello world').Show(); a.MainLoop();"
 
       - name: Create a release and upload asset
@@ -96,4 +92,4 @@ jobs:
           release_name: "wxPython-${{ env.WX_PYTHON_VERSION }} wheels"
           overwrite: true
           body: "wxPython-${{ env.WX_PYTHON_VERSION }} wheel packages for gtk3 and different python versions"
-          file: wxpython-${{ env.WX_PYTHON_VERSION }}-cp${{ env.PY_VER_ABBR }}-cp${{ env.PY_VER_ABBR }}-linux_x86_64.whl
+          file: wwxpython-${{ env.WX_PYTHON_VERSION }}-cp${{ env.PY_MAJOR_VERSION }}${{ env.PY_MINOR_VERSION }}-cp${{ env.PY_MAJOR_VERSION }}${{ env.PY_MINOR_VERSION }}-linux_x86_64.whl
